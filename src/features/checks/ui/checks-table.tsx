@@ -6,7 +6,6 @@ import { Check } from "@/shared/api/types";
 import {
     formatDateShort,
     formatDateTime,
-    formatRelative,
     formatResponseTime,
     formatTime
 } from "@/shared/lib/format";

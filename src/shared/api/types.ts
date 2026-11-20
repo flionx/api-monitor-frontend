@@ -133,3 +133,12 @@ export interface MonitorOverview {
     stats: Stats;
     chart: Chart;
 }
+
+export type ChannelInput =
+    | { name: string; type: "telegram"; config: { botToken: string; chatId: string } }
+    | { name: string; type: "discord"; config: { webhookUrl: string } };
+
+export interface ChannelPatch {
+    name?: string;
+    config?: { botToken?: string; chatId?: string; webhookUrl?: string };
+}
