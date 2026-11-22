@@ -142,3 +142,8 @@ export interface ChannelPatch {
     name?: string;
     config?: { botToken?: string; chatId?: string; webhookUrl?: string };
 }
+
+export interface LinkInput {
+    message?: string | null;
+    isEnabled?: boolean;
+}

@@ -5,7 +5,7 @@ import { useLogin } from "../model/queries";
 import { loginSchema, LoginValues } from "../model/schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { applyFieldErrors } from "@/shared/lib/form-errors";
-import { isApiError } from "@/shared/api/errors";
+import { getErrorMessage } from "@/shared/api/errors";
 import { AuthCard } from "./auth-card";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
@@ -30,7 +30,7 @@ export function LoginForm() {
         login.mutate(values, {
             onError: (error) => {
                 if (applyFieldErrors(error, setError, ["email", "password"])) return;
-                toast.error(isApiError(error) ? error.message : "Network error. Please try again");
+                toast.error(getErrorMessage(error));
             }
         });
     });

@@ -3,7 +3,7 @@
 import { Monitor } from "@/shared/api/types";
 import { useDeleteMonitor } from "../model/queries";
 import { toast } from "sonner";
-import { isApiError } from "@/shared/api/errors";
+import { getErrorMessage } from "@/shared/api/errors";
 import {
     Dialog,
     DialogContent,
@@ -35,8 +35,7 @@ export function DeleteMonitorDialog({
                 onOpenChange(false);
                 onDeleted?.();
             },
-            onError: (error) =>
-                toast.error(isApiError(error) ? error.message : "Network error. Please try again")
+            onError: (error) => toast.error(getErrorMessage(error))
         });
     };
     return (

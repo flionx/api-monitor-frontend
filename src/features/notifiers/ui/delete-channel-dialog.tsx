@@ -1,9 +1,9 @@
 "use client";
 
 import { toast } from "sonner";
-import { NotificationChannel } from "@/shared/api/types";
 import { useDeleteChannel } from "../model/queries";
-import { isApiError } from "@/shared/api/errors";
+import { NotificationChannel } from "@/shared/api/types";
+import { getErrorMessage } from "@/shared/api/errors";
 import {
     Dialog,
     DialogContent,
@@ -29,7 +29,7 @@ export function DeleteChannelDialog({ channel, onClose }: DeleteChannelDialogPro
                 onClose();
             },
             onError: (error) => {
-                toast.error(isApiError(error) ? error.message : "Network error. Please try again");
+                toast.error(getErrorMessage(error));
             }
         });
     };

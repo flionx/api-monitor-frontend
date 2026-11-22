@@ -6,7 +6,7 @@ import { useTestChannel } from "../model/queries";
 import { CHANNEL_TYPE_LABELS, describeChannel } from "../model/channel";
 import { MoreHorizontal, Pencil, Send, Trash2 } from "lucide-react";
 import { Discord, Telegram } from "@/shared/ui/icons";
-import { isApiError } from "@/shared/api/errors";
+import { getErrorMessage } from "@/shared/api/errors";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -31,8 +31,7 @@ export function ChannelCard({ channel, onEdit, onDelete }: ChannelCardProps) {
     const handleTest = () =>
         test.mutate(channel.id, {
             onSuccess: () => toast.success("Test notification sent"),
-            onError: (error) =>
-                toast.error(isApiError(error) ? error.message : "Network error. Please try again")
+            onError: (error) => toast.error(getErrorMessage(error))
         });
 
     return (

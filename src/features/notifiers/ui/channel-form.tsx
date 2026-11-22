@@ -1,22 +1,22 @@
 "use client";
 
-import { DiscordConfigMasked, NotificationChannel, TelegramConfigMasked } from "@/shared/api/types";
-import { channelFormSchema, ChannelFormValues } from "../model/schemas";
 import { useMemo } from "react";
-import { useCreateChannel, useUpdateChannel } from "../model/queries";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "sonner";
+import { cn } from "cn";
+import { useCreateChannel, useUpdateChannel } from "../model/queries";
+import { DiscordConfigMasked, NotificationChannel, TelegramConfigMasked } from "@/shared/api/types";
+import { channelFormSchema, ChannelFormValues } from "../model/schemas";
 import {
     channelToFormVlaues,
     DEFAULT_CHANNEL_VALUES,
     getChannelPatch,
     toChannelInput
 } from "../model/mappers";
-import { toast } from "sonner";
 import { applyFieldErrors } from "@/shared/lib/form-errors";
-import { isApiError } from "@/shared/api/errors";
+import { getErrorMessage } from "@/shared/api/errors";
 import { CHANNEL_TYPE_LABELS, CHANNEL_TYPES } from "../model/channel";
-import { cn } from "cn";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { DialogFooter } from "@/shared/ui/dialog";
@@ -74,7 +74,7 @@ export function ChannelForm({ channel, onClose }: ChannelFormProps) {
             onClose();
         } catch (error) {
             if (applyFieldErrors(error, setError, FIELDS, SERVER_FIELD_ALIASES)) return;
-            toast.error(isApiError(error) ? error.message : "Network error. Please try again");
+            toast.error(getErrorMessage(error));
         }
     });
 
