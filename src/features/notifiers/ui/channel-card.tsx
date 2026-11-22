@@ -36,7 +36,7 @@ export function ChannelCard({ channel, onEdit, onDelete }: ChannelCardProps) {
         });
 
     return (
-        <article className="bg-card border-border/50 flex flex-col gap-4 rounded-xl border p-4">
+        <article className="bg-card border-border/50 flex min-w-0 flex-col gap-4 rounded-xl border p-4">
             <div className="flex items-start gap-3">
                 <span className="bg-muted flex size-9 shrink-0 items-center justify-center rounded-full">
                     <Icon className="size-5" />

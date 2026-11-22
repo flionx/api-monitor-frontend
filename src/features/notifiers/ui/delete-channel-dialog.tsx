@@ -6,6 +6,7 @@ import { useDeleteChannel } from "../model/queries";
 import { isApiError } from "@/shared/api/errors";
 import {
     Dialog,
+    DialogContent,
     DialogDescription,
     DialogFooter,
     DialogHeader,
@@ -33,26 +34,28 @@ export function DeleteChannelDialog({ channel, onClose }: DeleteChannelDialogPro
         });
     };
     return (
-        <Dialog>
-            <DialogHeader>
-                <DialogTitle>Delete notifier?</DialogTitle>
-                <DialogDescription>
-                    <strong>{channel.name}</strong> will be detached from all monitors, and they
-                    will stop sending alerts there. This cannot be undone
-                </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-                <Button variant="outline" disabled={deleteChannel.isPending} onClick={onClose}>
-                    Cancel
-                </Button>
-                <Button
-                    variant="destructive"
-                    disabled={deleteChannel.isPending}
-                    onClick={handleDelete}
-                >
-                    {deleteChannel.isPending ? "Deleting..." : "Delete"}
-                </Button>
-            </DialogFooter>
+        <Dialog open onOpenChange={(open) => !open && !deleteChannel.isPending && onClose()}>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Delete notifier?</DialogTitle>
+                    <DialogDescription>
+                        <strong>{channel.name}</strong> will be detached from all monitors, and they
+                        will stop sending alerts there. This cannot be undone.
+                    </DialogDescription>
+                </DialogHeader>
+                <DialogFooter>
+                    <Button variant="outline" disabled={deleteChannel.isPending} onClick={onClose}>
+                        Cancel
+                    </Button>
+                    <Button
+                        variant="destructive"
+                        disabled={deleteChannel.isPending}
+                        onClick={handleDelete}
+                    >
+                        {deleteChannel.isPending ? "Deleting..." : "Delete"}
+                    </Button>
+                </DialogFooter>
+            </DialogContent>
         </Dialog>
     );
 }

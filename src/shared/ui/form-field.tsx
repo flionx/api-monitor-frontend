@@ -19,7 +19,7 @@ export function FormField({ label, htmlFor, error, hint, children }: FormFieldPr
                     {error}
                 </p>
             ) : hint ? (
-                <p className="text-muted-foreground text-xs">{hint}</p>
+                <p className="text-muted-foreground text-xs wrap-break-word">{hint}</p>
             ) : null}
         </div>
     );

@@ -84,7 +84,7 @@ export function ChannelForm({ channel, onClose }: ChannelFormProps) {
         channel?.type === "discord" && (channel.config as DiscordConfigMasked).webhookUrl;
 
     return (
-        <form onSubmit={submit} noValidate className="flex flex-col gap-4">
+        <form onSubmit={submit} noValidate className="flex min-w-0 flex-col gap-4">
             {!channel && (
                 <div
                     role="group"
@@ -131,7 +131,7 @@ export function ChannelForm({ channel, onClose }: ChannelFormProps) {
                         error={errors.botToken?.message}
                         hint={
                             maskedToken
-                                ? `Current: ${maskedToken}. Leave empty to keep it`
+                                ? `Current: ${maskedToken}`
                                 : "Create a bot with @BotFather and paste its token"
                         }
                     >
@@ -167,7 +167,7 @@ export function ChannelForm({ channel, onClose }: ChannelFormProps) {
                     error={errors.webhookUrl?.message}
                     hint={
                         maskedWebhook
-                            ? `Current: ${maskedWebhook}. Leave empty to keep it`
+                            ? `Current: ${maskedWebhook}`
                             : "Channel settings -> Integrations -> Webhooks"
                     }
                 >
