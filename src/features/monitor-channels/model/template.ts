@@ -1,6 +1,7 @@
 export const MESSAGE_MAX_LENGTH = 500;
 
 export const PLACEHOLDERS = [
+    "statusEmoji",
     "monitor.name",
     "monitor.url",
     "status",
@@ -14,8 +15,8 @@ export const PLACEHOLDERS = [
 const KNOWN = new Set<string>(PLACEHOLDERS);
 const PLACEHOLDER_RE = /\{\{([\w.]+)\}\}/g;
 
-export const DEFAULT_DOWN_TEMPLATE = `🔴 {{monitor.name}} is {{status}}\n{{monitor.url}}\nReason: {{error}}\nStatus code: {{statusCode}}\nFailed checks in a row: {{failures}}`;
-export const DEFAULT_UP_TEMPLATE = `🟢 {{monitor.name}} is {{status}}\n{{monitor.url}}\nResponse time: {{responseTimeMs}}ms`;
+export const DEFAULT_DOWN_TEMPLATE = `{{statusEmoji}} {{monitor.name}} is {{status}}\n{{monitor.url}}\nReason: {{error}}\nStatus code: {{statusCode}}\nFailed checks in a row: {{failures}}`;
+export const DEFAULT_UP_TEMPLATE = `{{statusEmoji}} {{monitor.name}} is {{status}}\n{{monitor.url}}\nResponse time: {{responseTimeMs}}ms`;
 
 export const toToken = (name: string) => `{{${name}}}`;
 
@@ -38,6 +39,15 @@ export function getTemplateWarnings(message: string): string[] {
         warnings.push("Template has no {{status}}: UP and DOWN alerts will look identical");
     }
 
+    const hasStatusEmoji = text.includes(toToken("statusEmoji"));
+    const hasHardcodedEmoji = text.includes("🔴") || text.includes("🟢");
+
+    if (!hasStatusEmoji && hasHardcodedEmoji) {
+        warnings.push(
+            "You hardcoded an emoji. Use {{statusEmoji}} instead so it changes with the status"
+        );
+    }
+
     return warnings;
 }
 
@@ -54,6 +64,7 @@ export function buildSampleValues(
     const isDown = status === "DOWN";
 
     return {
+        statusEmoji: isDown ? "🔴" : "🟢",
         "monitor.name": monitor.name,
         "monitor.url": monitor.url,
         status,

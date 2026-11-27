@@ -6,7 +6,7 @@ const path = (monitorId: number, channelId: number) =>
 
 export const monitorChannelsApi = {
     list: (monitorId: number, signal?: AbortSignal) =>
-        api.get<MonitorChannelLink[]>(`monitors/${monitorId}/channels`, undefined, signal),
+        api.get<MonitorChannelLink[]>(`/monitors/${monitorId}/channels`, undefined, signal),
     attach: (monitorId: number, channelId: number, body: LinkInput) =>
         api.put<LinkResponse>(path(monitorId, channelId), body),
     update: (monitorId: number, channelId: number, body: LinkInput) =>
