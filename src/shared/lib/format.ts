@@ -17,6 +17,10 @@ export function formatDateShort(iso: string | null): string | undefined {
     return isToday(date) ? undefined : format(date, "MMM d");
 }
 
+export function formatDate(iso: string): string {
+    return format(new Date(iso), "MMM d, yyyy");
+}
+
 export function formatTime(iso: string | null): string {
     return iso ? format(new Date(iso), "HH:mm:ss") : "-";
 }

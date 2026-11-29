@@ -1,18 +1,18 @@
 "use client";
 
+import Link from "next/link";
+import { toast } from "sonner";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import { useRegister } from "../model/queries";
 import { LoginValues, registerSchema } from "../model/schemas";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { applyFieldErrors } from "@/shared/lib/form-errors";
-import { isApiError } from "@/shared/api/errors";
+import { getErrorMessage } from "@/shared/api/errors";
 import { AuthCard } from "./auth-card";
 import { FormField } from "@/shared/ui/form-field";
 import { Input } from "@/shared/ui/input";
 import { Button } from "@/shared/ui/button";
-import { toast } from "sonner";
 import { Loader } from "lucide-react";
-import Link from "next/link";
 
 export function RegisterForm() {
     const registerUser = useRegister();
@@ -30,7 +30,7 @@ export function RegisterForm() {
         registerUser.mutate(values, {
             onError: (error) => {
                 if (applyFieldErrors(error, setError, ["email", "password"])) return;
-                toast.error(isApiError(error) ? error.message : "Network error. Please try again");
+                toast.error(getErrorMessage(error));
             }
         });
     });

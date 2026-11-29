@@ -28,3 +28,7 @@ export function getFieldsErrors(error: unknown): Record<string, string> {
     if (!isApiError(error)) return {};
     return Object.fromEntries(error.details.map((item) => [item.field, item.message]));
 }
+
+export function getErrorMessage(error: unknown): string {
+    return isApiError(error) ? error.message : "Network error. Please try again";
+}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { isApiError } from "@/shared/api/errors";
+import { getErrorMessage } from "@/shared/api/errors";
 import { applyFieldErrors } from "@/shared/lib/form-errors";
 import { Button, buttonVariants } from "@/shared/ui/button";
 import { FormField } from "@/shared/ui/form-field";
@@ -61,7 +61,7 @@ export function MonitorForm({
             await onSubmit(values);
         } catch (error) {
             if (applyFieldErrors(error, setError, FORM_FIELDS, SERVER_FIELD_ALIASES)) return;
-            toast.error(isApiError(error) ? error.message : "Network error. Please try again");
+            toast.error(getErrorMessage(error));
         }
     });
 
