@@ -126,7 +126,7 @@ export function MessageDialog({ monitorId, link, monitor, onClose }: MessageDial
                             onChange={(event) => change(event.target.value)}
                             placeholder={DEFAULT_DOWN_TEMPLATE}
                             aria-invalid={tooLong || !!serverError}
-                            className="max-h-50 font-mono text-xs"
+                            className="max-h-50 font-mono text-xs break-all"
                         />
                     </FormField>
 
