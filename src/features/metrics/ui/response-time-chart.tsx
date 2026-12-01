@@ -66,7 +66,7 @@ export function ResponseTimeChart({ chart, stats }: ResponseTimeChartProps) {
                 </span>
             </div>
 
-            <div className="relative h-64 w-full">
+            <div className="relative h-64 w-full [&_.recharts-surface]:outline-none [&_g]:outline-none">
                 <ResponsiveContainer width="100%" height="100%">
                     <ComposedChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 4 }}>
                         <defs>

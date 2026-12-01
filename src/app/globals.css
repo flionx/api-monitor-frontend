@@ -97,6 +97,14 @@
     html {
         @apply font-sans;
     }
+    .recharts-wrapper,
+    .recharts-wrapper svg,
+    .recharts-surface,
+    .recharts-layer,
+    .recharts-sector {
+        @apply outline-none select-none;
+        -webkit-tap-highlight-color: transparent;
+    }
 }
 
 [data-sonner-toaster] {
