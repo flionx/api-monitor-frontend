@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useQueryStates } from "nuqs";
+import { cn } from "cn";
 import { useMonitors } from "../model/queries";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { useDelayedLoading } from "@/shared/hooks/use-delayed-loading";
@@ -14,6 +15,7 @@ import { MonitorsToolbar } from "./monitors-toolbar";
 import { EmptyState } from "@/shared/ui/empty-state";
 import { AddMonitorButton } from "./add-monitor-button";
 import { Button } from "@/shared/ui/button";
+import { FADE_IN } from "@/shared/lib/animation";
 
 export function MonitorsList() {
     const [params, setParams] = useQueryStates(monitorListParsers);
@@ -82,7 +84,12 @@ export function MonitorsList() {
     } else {
         content = (
             <>
-                <div className={isPlaceholderData ? "opacity-60 transition-opacity" : undefined}>
+                <div
+                    className={cn(
+                        FADE_IN,
+                        isPlaceholderData ? "opacity-60 transition-opacity" : undefined
+                    )}
+                >
                     <MonitorsTable monitors={data.data} />
                 </div>
                 <PaginationBar

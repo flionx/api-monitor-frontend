@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { useSummary } from "../model/queries";
 import { useDelayedLoading } from "@/shared/hooks/use-delayed-loading";
 import { ErrorState } from "@/shared/ui/error-state";
@@ -7,12 +8,13 @@ import { EmptyState } from "@/shared/ui/empty-state";
 import { AddMonitorButton } from "@/features/monitors";
 import { SummaryCards } from "./summary-cards";
 import { Skeleton } from "@/shared/ui/skeleton";
+import { FADE_IN } from "@/shared/lib/animation";
 import DownMonitorsCard from "./down-monitors-card";
 import UptimeCard from "./uptime-card";
 
 export function OverviewSkeleton() {
     return (
-        <div className="flex flex-col gap-4" aria-busy="true">
+        <div className={cn("flex flex-col gap-4", FADE_IN)} aria-busy="true">
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-5">
                 {Array.from({ length: 5 }, (_, index) => (
                     <Skeleton key={index} className="h-24 rounded-xl" />
@@ -50,7 +52,7 @@ export function OverviewDashboard() {
     }
 
     return (
-        <div className="flex flex-col gap-4">
+        <div className={cn("flex flex-col gap-4", FADE_IN)}>
             <SummaryCards counts={data.counts} />
             <div className="grid gap-4 lg:grid-cols-3">
                 <UptimeCard uptime={data.uptime24h} />
