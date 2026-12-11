@@ -7,6 +7,7 @@ import { StatusBadge } from "@/shared/ui/status-badge";
 import { MonitorRowActions } from "./monitor-row-actions";
 import { Skeleton } from "@/shared/ui/skeleton";
 import { Monitor } from "@/shared/api/types";
+import { FADE_IN } from "@/shared/lib/animation";
 
 const HEAD = "text-muted-foreground text-xs font-normal";
 
@@ -98,7 +99,7 @@ export function MonitorsTable({ monitors }: { monitors: Monitor[] }) {
 
 export function MonitorsTableSkeleton() {
     return (
-        <div className="flex flex-col gap-3" aria-busy="true">
+        <div className={cn("flex flex-col gap-3", FADE_IN)} aria-busy="true">
             {Array.from({ length: 6 }, (_, index) => (
                 <Skeleton key={index} className="h-10 w-full" />
             ))}

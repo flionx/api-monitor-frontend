@@ -1,19 +1,21 @@
 "use client";
 
-import { Skeleton } from "@/shared/ui/skeleton";
+import { cn } from "cn";
 import { useQueryState } from "nuqs";
-import { rangeParser } from "../model/range";
+import { useMonitor } from "@/features/monitors";
 import { useMonitorMetrics } from "../model/queries";
 import { useDelayedLoading } from "@/shared/hooks/use-delayed-loading";
-import { ErrorState } from "@/shared/ui/error-state";
+import { rangeParser } from "../model/range";
 import { StatsCards } from "./stats-cards";
 import { ResponseTimeChart } from "./response-time-chart";
 import { RangeSwitcher } from "./range-switcher";
-import { useMonitor } from "@/features/monitors";
+import { ErrorState } from "@/shared/ui/error-state";
+import { Skeleton } from "@/shared/ui/skeleton";
+import { FADE_IN } from "@/shared/lib/animation";
 
 function InfoSkeleton() {
     return (
-        <div className="flex flex-col gap-4" aria-busy="true">
+        <div className={cn("flex flex-col gap-4", FADE_IN)} aria-busy="true">
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
                 {Array.from({ length: 4 }, (_, index) => (
                     <Skeleton key={index} className="h-24 rounded-xl" />
@@ -42,11 +44,12 @@ export function MonitorInfo({ id }: { id: number }) {
     } else if (data) {
         content = (
             <div
-                className={
+                className={cn(
+                    FADE_IN,
                     isPlaceholderData
                         ? "flex flex-col gap-4 opacity-60 transition-opacity"
                         : "flex flex-col gap-4"
-                }
+                )}
             >
                 <StatsCards stats={data.stats} />
                 <ResponseTimeChart chart={data.chart} stats={data.stats} />

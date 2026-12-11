@@ -12,6 +12,7 @@ import {
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/shared/ui/table";
 import { StatusBadge } from "@/shared/ui/status-badge";
 import { Skeleton } from "@/shared/ui/skeleton";
+import { FADE_IN } from "@/shared/lib/animation";
 
 const HEAD = "text-muted-foreground text-xs font-normal";
 
@@ -124,7 +125,7 @@ export function ChecksTable({ checks }: { checks: Check[] }) {
 
 export function ChecksTableSkeleton() {
     return (
-        <div className="flex flex-col gap-3" aria-busy="true">
+        <div className={cn("flex flex-col gap-3", FADE_IN)} aria-busy="true">
             {Array.from({ length: 8 }, (_, index) => (
                 <Skeleton key={index} className="h-10 w-full" />
             ))}

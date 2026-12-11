@@ -1,6 +1,8 @@
 import { ReactNode } from "react";
 import Image from "next/image";
 import { LucideIcon } from "lucide-react";
+import { cn } from "cn";
+import { FADE_IN } from "../lib/animation";
 
 interface EmptyStateProps {
     title: string;
@@ -9,6 +11,7 @@ interface EmptyStateProps {
     icon?: LucideIcon;
     imageSrc?: string;
     imageAlt?: string;
+    loading?: "eager" | "lazy";
 }
 export function EmptyState({
     title,
@@ -16,10 +19,16 @@ export function EmptyState({
     action,
     icon: Icon,
     imageSrc,
-    imageAlt
+    imageAlt,
+    loading = "eager"
 }: EmptyStateProps) {
     return (
-        <div className="flex h-9/10 flex-col items-center justify-center gap-2 px-4 py-16 text-center">
+        <div
+            className={cn(
+                "flex h-9/10 flex-col items-center justify-center gap-2 px-4 py-16 text-center",
+                FADE_IN
+            )}
+        >
             {imageSrc ? (
                 <Image
                     src={imageSrc}
@@ -27,6 +36,7 @@ export function EmptyState({
                     className="mb-2"
                     width={140}
                     height={110}
+                    loading={loading}
                 />
             ) : Icon ? (
                 <Icon className="text-muted-foreground/50 mb-2 size-12" strokeWidth={1.5} />

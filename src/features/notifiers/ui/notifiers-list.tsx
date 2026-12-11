@@ -1,24 +1,26 @@
 "use client";
 
-import { NotificationChannel } from "@/shared/api/types";
-import { Skeleton } from "@/shared/ui/skeleton";
+import { useState } from "react";
+import { cn } from "cn";
 import { useChannels } from "../model/queries";
 import { useDelayedLoading } from "@/shared/hooks/use-delayed-loading";
-import { useState } from "react";
 import { CHANNEL_LIMIT } from "../model/channel";
-import { ErrorState } from "@/shared/ui/error-state";
-import { EmptyState } from "@/shared/ui/empty-state";
-import { Button } from "@/shared/ui/button";
-import { Plus } from "lucide-react";
 import { ChannelCard } from "./channel-card";
 import { ChannelFormDialog } from "./channel-form-dialog";
 import { DeleteChannelDialog } from "./delete-channel-dialog";
+import { Plus } from "lucide-react";
+import { Button } from "@/shared/ui/button";
+import { ErrorState } from "@/shared/ui/error-state";
+import { EmptyState } from "@/shared/ui/empty-state";
+import { Skeleton } from "@/shared/ui/skeleton";
+import { FADE_IN } from "@/shared/lib/animation";
+import { NotificationChannel } from "@/shared/api/types";
 
 type FormState = { channel?: NotificationChannel };
 
 function NotifiersSkeleton() {
     return (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-busy="true">
+        <div className={cn("grid gap-4 sm:grid-cols-2 xl:grid-cols-4", FADE_IN)} aria-busy="true">
             {Array.from({ length: 4 }, (_, index) => (
                 <Skeleton key={index} className="h-40 rounded-xl" />
             ))}
@@ -58,7 +60,7 @@ export function NotifiersList() {
         );
     } else {
         content = (
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div className={cn("grid gap-4 sm:grid-cols-2 xl:grid-cols-4", FADE_IN)}>
                 {channels.map((channel) => (
                     <ChannelCard
                         key={channel.id}

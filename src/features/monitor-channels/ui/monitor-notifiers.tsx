@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { cn } from "cn";
 import { useChannels } from "@/features/notifiers/model/queries";
 import { useDelayedLoading } from "@/shared/hooks/use-delayed-loading";
 import { useMonitorLinks } from "../model/queries";
@@ -14,10 +15,11 @@ import { ErrorState } from "@/shared/ui/error-state";
 import { EmptyState } from "@/shared/ui/empty-state";
 import { MonitorChannelLink } from "@/shared/api/types";
 import { buttonVariants } from "@/shared/ui/button";
+import { FADE_IN } from "@/shared/lib/animation";
 
 function NotifiersSkeleton() {
     return (
-        <div className="flex flex-col gap-3" aria-busy="true">
+        <div className={cn("flex flex-col gap-3", FADE_IN)} aria-busy="true">
             {Array.from({ length: 3 }, (_, index) => (
                 <Skeleton key={index} className="h-20 rounded-xl" />
             ))}
@@ -73,7 +75,7 @@ export function MonitorNotifiers({ id }: { id: number }) {
     };
 
     return (
-        <div className="flex max-w-4xl flex-col gap-4">
+        <div className={cn("flex max-w-4xl flex-col gap-4", FADE_IN)}>
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="text-muted-foreground text-sm">
                     Alerts are sent when monitor goes down or recovers
