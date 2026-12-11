@@ -32,7 +32,7 @@ export function OverviewDashboard() {
     const showSkeleton = useDelayedLoading(!data && !isError);
 
     if (!data) {
-        if (!isError) {
+        if (isError) {
             return <ErrorState message="Could not load the summary." onRetry={() => refetch()} />;
         }
         return showSkeleton ? <OverviewDashboard /> : null;
